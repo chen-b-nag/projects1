@@ -2,6 +2,16 @@
 
 基于 Spring Boot 3 + Vue 3 的商城演示项目，包含商品浏览、下单、支付、订单状态机、Redis 库存预扣与防超卖、超时关单、商品详情缓存等能力。
 
+## 项目截图
+
+| 首页 | 商品详情 |
+|---|---|
+| ![首页](docs/screenshots/home.jpg) | ![商品详情](docs/screenshots/detail.jpg) |
+
+| 购物车 | 我的订单 |
+|---|---|
+| ![购物车](docs/screenshots/cart.jpg) | ![我的订单](docs/screenshots/orders.jpg) |
+
 ## 技术栈
 
 | 层 | 技术 |
