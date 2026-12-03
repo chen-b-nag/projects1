@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-mall
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3s
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+mall:
+  cache:
+    # 商品详情缓存开关，压测对比时可启动参数覆盖为 false
+    goods-detail-enabled: true
+    goods-detail-ttl-seconds: 300
+    goods-detail-null-ttl-seconds: 60
+    goods-detail-ttl-jitter-seconds: 60
+  order:
+    # 超过该分钟数仍未支付则自动关闭
+    timeout-minutes: 30
+    # 单次扫描最多处理的订单数
+    timeout-batch-size: 200
+    # 扫描间隔（毫秒）
+    timeout-scan-interval-ms: 60000
+    # 启动后首次扫描延迟（毫秒）
+    timeout-initial-delay-ms: 30000

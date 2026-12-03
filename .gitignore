@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+*.class
+logs/
+*.log
+.DS_Store
+node_modules/
+dist/
